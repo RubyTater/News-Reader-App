@@ -1,6 +1,56 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function Home() {
+  const [articles, setArticles] = useState([]);
+
+  console.log(articles);
+
+  const payload = {
+    query: {
+      $query: {
+        $and: [
+          {
+            locationUri: "http://en.wikipedia.org/wiki/Greater_Accra_Region",
+          },
+          {
+            lang: "eng",
+          },
+        ],
+      },
+      $filter: {
+        forceMaxDataTimeWindow: "31",
+      },
+    },
+    resultType: "articles",
+    articlesSortBy: "date",
+    includeArticleCategories: true,
+    includeArticleImage: true,
+    includeConceptTrendingScore: true,
+    includeSourceDescription: true,
+    apiKey: "ce4e80d3-07c2-498b-a13f-6eddbee3ac5b",
+  };
+
+  useEffect(() => {
+    const fetchArticles = async () => {
+      try {
+        const { data } = await axios.post(
+          "https://eventregistry.org/api/v1/article/getArticles",
+          payload,
+          {
+            headers: { "Content-Type": "application/json" },
+          }
+        );
+        setArticles(data.articles.results);
+      } catch (err) {
+        console.error("Error fetching articles:", err);
+      }
+    };
+
+    if (articles.length === 0) fetchArticles();
+  }, [articles.length]);
+
+
   const dummyArticles = [
     {
       id: 1,
