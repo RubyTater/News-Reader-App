@@ -1,6 +1,5 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import NewsCard from "../components/NewsCard";
 
 export default function Home() {
@@ -8,31 +7,35 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  console.log(articles);
-
   const payload = {
-    query: {
-      $query: {
-        $and: [
-          {
-            locationUri: "http://en.wikipedia.org/wiki/Greater_Accra_Region",
-          },
-          {
-            lang: "eng",
-          },
-        ],
-      },
-      $filter: {
-        forceMaxDataTimeWindow: "31",
-      },
+    "query": {
+        "$query": {
+            "$and": [
+                {
+                    "$or": [
+                        {
+                            "locationUri": "http://en.wikipedia.org/wiki/Greater_Accra_Region"
+                        },
+                        {
+                            "locationUri": "http://en.wikipedia.org/wiki/London"
+                        }
+                    ]
+                },
+                {
+                    "dateStart": "2025-06-02",
+                    "dateEnd": "2025-09-02",
+                    "lang": "eng"
+                }
+            ]
+        }
     },
-    resultType: "articles",
-    articlesSortBy: "date",
-    includeArticleCategories: true,
-    includeArticleImage: true,
-    includeConceptTrendingScore: true,
-    includeSourceDescription: true,
-    apiKey: "ce4e80d3-07c2-498b-a13f-6eddbee3ac5b",
+    "resultType": "articles",
+    "articlesSortBy": "date",
+    "includeArticleCategories": true,
+    "includeArticleImage": true,
+    "includeConceptTrendingScore": true,
+    "includeSourceDescription": true,
+    "apiKey": "ce4e80d3-07c2-498b-a13f-6eddbee3ac5b"
   };
 
   useEffect(() => {
@@ -73,7 +76,10 @@ export default function Home() {
   return (
     <div className="max-w-6xl mx-auto p-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {articles.map((article) => (
-        <NewsCard key={article.id} {...articles} />
+        <NewsCard 
+          key={article.id}
+          {...article}
+        />
       ))}
     </div>
   );
