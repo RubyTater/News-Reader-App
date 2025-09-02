@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -41,7 +42,9 @@ export default function Home() {
             headers: { "Content-Type": "application/json" },
           }
         );
-        setArticles(data.articles.results);
+        setArticles(data.articles.results.map((i) => ({
+          id: i.uri, image: i.image, title: i.title, summary: i.body, source: i.source.title, date: i.date
+        })));
       } catch (err) {
         console.error("Error fetching articles:", err);
       }
@@ -50,29 +53,9 @@ export default function Home() {
     if (articles.length === 0) fetchArticles();
   }, [articles.length]);
 
-
-  const dummyArticles = [
-    {
-      id: 1,
-      image: "https://source.unsplash.com/400x300/?technology",
-      title: "AI Breakthrough Speeds Up Drug Discovery",
-      summary: "Researchers unveiled a model that reduces screening time by 60%...",
-      source: "Tech Daily",
-      date: "Aug 17, 2025"
-    },
-    {
-      id: 2,
-      image: "https://source.unsplash.com/400x300/?business",
-      title: "Stock Market Rebounds After Volatile Week",
-      summary: "Investors regained confidence after central bank reassurances...",
-      source: "Finance World",
-      date: "Aug 16, 2025"
-    }
-  ];
-
   return (
     <div className="max-w-6xl mx-auto p-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {dummyArticles.map((article) => {
+      {articles.map((article) => {
         const { id, image, title, summary, source, date } = article;
         return (
         <div className="bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden">
