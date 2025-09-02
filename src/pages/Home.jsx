@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 
 export default function Home() {
   const [articles, setArticles] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   console.log(articles);
 
@@ -34,6 +36,9 @@ export default function Home() {
 
   useEffect(() => {
     const fetchArticles = async () => {
+      setLoading(true);
+      setError(null); 
+
       try {
         const { data } = await axios.post(
           "https://eventregistry.org/api/v1/article/getArticles",
@@ -47,11 +52,22 @@ export default function Home() {
         })));
       } catch (err) {
         console.error("Error fetching articles:", err);
+        setError("Failed to load articles. Please try again.");
+      } finally {
+        setLoading(false); // stop loading whether success or fail
       }
     };
 
     if (articles.length === 0) fetchArticles();
   }, [articles.length]);
+
+  if (loading) {
+    return <p className="text-center text-gray-500 mt-6">Loading articles...</p>;
+  }
+
+  if (error) {
+    return <p className="text-center text-red-500 mt-6">{error}</p>;
+  }
 
   return (
     <div className="max-w-6xl mx-auto p-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
