@@ -1,9 +1,10 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import NewsCard from "../components/NewsCard";
+import { useStore } from "../components/store";
 
 export default function Home() {
-  const [articles, setArticles] = useState([]);
+  const { articles, setArticles } = useStore();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 

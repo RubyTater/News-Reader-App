@@ -1,7 +1,17 @@
 import { useParams, Link } from "react-router-dom";
+import { useStore } from "../components/store";
 
 export default function Article() {
   const { id } = useParams();
+  const { articles } = useStore();
+
+  const article = articles.find((a) => a.uri === id || a.id === id);
+  console.log(article);
+
+  if (!article) {
+    return <p className="p-6">Article not found. Try going back.</p>;
+  }
+
 
   return (
     <div className="max-w-3xl mx-auto p-6">
